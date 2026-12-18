@@ -1,22 +1,25 @@
 {
-    "name": "news-aggregator-api",
-    "version": "1.0.0",
-    "description": "Assignment 2 for backend engineering launchpad",
-    "main": "index.js",
-    "scripts": {
-      "pretest": "node -e \"if (process.version.slice(1).split('.')[0] < 18) { console.error('Unsupported Node.js version, please use version 18'); process.exit(1); }\"",
-      "test": "tap test/*.js --disable-coverage"
-    },
-    "author": "Airtribe",
-    "license": "ISC",
-    "devDependencies": {
-      "supertest": "^6.3.4",
-      "tap": "^18.6.1"
-    },
-    "dependencies": {
-      "express": "^4.18.2"
-    },
-    "engines": {
-      "node": ">= 18.0.0"
-    }
+  "name": "news-aggregator-api",
+  "version": "1.0.0",
+  "description": "Personalized news aggregator REST API (Express, bcrypt, JWT, NewsData.io + GNews)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app.js",
+    "test": "tap test/server.test.js --disable-coverage && node --test test/app.test.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "devDependencies": {
+    "supertest": "^6.3.4",
+    "tap": "^18.8.0"
+  }
 }
